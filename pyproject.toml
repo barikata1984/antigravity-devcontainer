@@ -1,0 +1,13 @@
+[project]
+name = "deep-learning-project"
+version = "0.1.0"
+description = "PyTorch Development Environment"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "matplotlib",
+    "jupyterlab"
+]

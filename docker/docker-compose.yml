@@ -1,0 +1,26 @@
+services:
+  dev-container:
+    # ビルド設定
+    build:
+      context: .. # プロジェクトルートをビルドの基準にする
+      dockerfile: docker/Dockerfile
+
+    # ボリューム設定
+    volumes:
+      - ..:/workspace/test-devcontainer:cached # ルートディレクトリをコンテナ内にマウント
+
+    # コマンド (コンテナを終了させない)
+    command: /bin/sh -c "while sleep 1000; do :; done"
+
+    # 【重要】Deep Learning 用設定
+    # 1. 共有メモリの拡張 (DataLoaderのクラッシュ防止)
+    shm_size: '8gb'
+
+    # 2. GPU の有効化
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]

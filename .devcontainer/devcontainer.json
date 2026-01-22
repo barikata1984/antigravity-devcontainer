@@ -1,0 +1,20 @@
+{
+  "name": "PyTorch GPU Env",
+  // 相対パスで docker ディレクトリ内の compose ファイルを指定
+  "dockerComposeFile": "../docker/docker-compose.yml",
+  "service": "dev-container",
+  "workspaceFolder": "/workspace/test-devcontainer",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  },
+  "remoteUser": "vscode"
+}
